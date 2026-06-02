@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-Powered SOC Operations – Trend Micro SOC Training</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a0a0f">
+<meta name="description" content="Zestaw ćwiczeń dla analityków SOC z AI-powered prompts dla Trend Vision One CompanionAI. Poziomy L1–L3, 5 modułów.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;600;700&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'IBM Plex Mono', 'Courier New', monospace; background: #0a0a0f; color: #e0e0e0; min-height: 100vh; }
+  ::-webkit-scrollbar { width: 4px; } ::-webkit-scrollbar-track { background: #111; } ::-webkit-scrollbar-thumb { background: #D32F2F; }
+  .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+  .detail-container { max-width: 900px; margin: 0 auto; padding: 24px 20px; }
+  #header { border-bottom: 1px solid #1a1a1a; padding: 0 24px; }
+  .header-inner { padding: 32px 0 24px; display: flex; flex-direction: column; gap: 0; }
+  .header-top { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
+  .header-bar { width: 3px; height: 40px; background: #D32F2F; flex-shrink: 0; }
+  .header-label { font-size: 10px; color: #D32F2F; letter-spacing: 3px; margin-bottom: 4px; text-transform: uppercase; }
+  .header-title { font-size: 28px; font-family: 'IBM Plex Sans', sans-serif; font-weight: 700; color: #fff; letter-spacing: -0.5px; }
+  .header-sub { font-size: 13px; color: #666; margin: 12px 0 0 19px; font-family: 'IBM Plex Sans', sans-serif; line-height: 1.6; }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 32px; }
+  .stat-box { background: #0d0d15; border: 1px solid #1a1a2e; padding: 14px 16px; }
+  .stat-val { font-size: 22px; font-weight: 700; font-family: 'IBM Plex Mono', monospace; }
+  .stat-label { font-size: 10px; color: #555; letter-spacing: 1px; margin-top: 2px; text-transform: uppercase; }
+  .filters { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+  .filter-btn { background: transparent; border: 1px solid #333; color: #666; padding: 6px 16px; cursor: pointer; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; transition: all 0.15s; }
+  .filter-btn:hover { border-color: #D32F2F; color: #fff; }
+  .filter-btn.active { background: #D32F2F; border-color: #D32F2F; color: #fff; }
+  .cards-grid { display: grid; gap: 16px; }
+  .exercise-card { background: #0d0d15; border: 1px solid #1a1a2e; padding: 20px; display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: start; cursor: pointer; transition: all 0.25s; }
+  .exercise-card:hover { border-color: #D32F2F; transform: translateY(-2px); }
+  .card-icon { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+  .card-category { font-size: 10px; letter-spacing: 2px; margin-bottom: 6px; text-transform: uppercase; }
+  .card-title { font-size: 15px; font-family: 'IBM Plex Sans', sans-serif; font-weight: 600; color: #fff; margin-bottom: 8px; }
+  .card-desc { font-size: 12px; color: #666; line-height: 1.6; font-family: 'IBM Plex Sans', sans-serif; }
+  .card-tags { display: flex; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
+  .tag { font-size: 10px; padding: 2px 8px; letter-spacing: 1px; border: 1px solid #222; color: #555; }
+  .tag-diff { border-width: 1px; border-style: solid; }
+  .card-arrow { color: #333; font-size: 18px; padding-top: 4px; }
+  .hint-box { margin-top: 40px; padding: 20px; background: #0d0d15; border: 1px solid #1a1a1a; border-left: 3px solid #333; }
+  .hint-label { font-size: 10px; color: #444; letter-spacing: 2px; margin-bottom: 10px; text-transform: uppercase; }
+  .hint-text { font-size: 12px; color: #555; line-height: 1.8; font-family: 'IBM Plex Sans', sans-serif; }
+  #detail { display: none; }
+  .back-btn { background: transparent; border: 1px solid #333; color: #aaa; padding: 8px 16px; cursor: pointer; font-family: 'IBM Plex Mono', monospace; font-size: 12px; margin-bottom: 24px; display: inline-flex; align-items: center; gap: 8px; transition: background 0.15s; }
+  .back-btn:hover { background: rgba(255,255,255,0.05); }
+  .detail-header { padding-left: 20px; margin-bottom: 32px; border-left-width: 4px; border-left-style: solid; }
+  .detail-header-top { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .detail-icon { font-size: 28px; }
+  .detail-category { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; font-family: 'IBM Plex Mono', monospace; }
+  .detail-title { font-size: 22px; font-family: 'IBM Plex Sans', sans-serif; font-weight: 700; color: #fff; }
+  .detail-badges { display: flex; gap: 16px; margin-top: 12px; }
+  .badge { font-size: 11px; padding: 3px 10px; border-width: 1px; border-style: solid; letter-spacing: 1px; }
+  .badge-time { border-color: #444; color: #aaa; }
+  .section { margin-bottom: 28px; }
+  .section-label { font-size: 11px; color: #666; letter-spacing: 2px; margin-bottom: 12px; text-transform: uppercase; }
+  .scenario-box { background: #111; border: 1px solid #222; padding: 16px; font-size: 13px; line-height: 1.7; color: #bbb; font-family: 'IBM Plex Mono', monospace; white-space: pre-wrap; word-break: break-word; }
+  .objective-text { font-size: 14px; line-height: 1.7; color: #ccc; font-family: 'IBM Plex Sans', sans-serif; }
+  .prompt-tabs { display: flex; gap: 4px; margin-bottom: 16px; flex-wrap: wrap; }
+  .prompt-tab { background: transparent; padding: 6px 14px; cursor: pointer; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 1px; border-width: 1px; border-style: solid; transition: all 0.2s; }
+  .prompt-box { border-width: 1px; border-style: solid; }
+  .prompt-header { padding: 10px 16px; border-bottom: 1px solid #1a1a2e; display: flex; justify-content: space-between; align-items: center; }
+  .prompt-label { font-size: 11px; letter-spacing: 1px; font-family: 'IBM Plex Mono', monospace; }
+  .copy-btn { background: transparent; border: 1px solid #444; color: #888; padding: 4px 12px; cursor: pointer; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 1px; transition: all 0.2s; }
+  .copy-btn:hover { background: rgba(211,47,47,0.2); }
+  .copy-btn.copied { background: rgba(46,125,50,0.3); border-color: #2E7D32; color: #4caf50; }
+  .prompt-text { margin: 0; padding: 20px; font-size: 12px; line-height: 1.8; color: #ccc; white-space: pre-wrap; word-break: break-word; font-family: 'IBM Plex Mono', monospace; }
+  .bottom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+  .tips-list { list-style: none; }
+  .tips-list li { display: flex; gap: 10px; margin-bottom: 10px; font-size: 12px; color: #aaa; line-height: 1.6; font-family: 'IBM Plex Sans', sans-serif; }
+  .tip-arrow { flex-shrink: 0; margin-top: 1px; }
+  .expected-box { padding: 14px; font-size: 12px; color: #8bc34a; line-height: 1.7; font-family: 'IBM Plex Sans', sans-serif; background: #0a0f0a; border: 1px solid #1a3a1a; }
+  @media (max-width: 640px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .bottom-grid { grid-template-columns: 1fr; }
+    .exercise-card { grid-template-columns: auto 1fr; }
+    .card-arrow { display: none; }
+    .header-title { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LIST VIEW -->
+<div id="list">
+  <div id="header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="header-top">
+          <div class="header-bar"></div>
+          <div>
+            <div class="header-label">TREND MICRO SOC TRAINING</div>
+            <h1 class="header-title">AI-Powered SOC Operations</h1>
+          </div>
+        </div>
+        <p class="header-sub">Zestaw ćwiczeń dla analityków SOC · Poziomy L1–L3 · 5 modułów</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" style="padding-top:28px;padding-bottom:40px;">
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-val" style="color:#D32F2F">5</div><div class="stat-label">Ćwiczeń</div></div>
+      <div class="stat-box"><div class="stat-val" style="color:#E65100">4</div><div class="stat-label">Kategorie</div></div>
+      <div class="stat-box"><div class="stat-val" style="color:#1565C0">3h 05m</div><div class="stat-label">Łączny czas</div></div>
+      <div class="stat-box"><div class="stat-val" style="color:#2E7D32">L1–L3</div><div class="stat-label">Poziomy</div></div>
+    </div>
+
+    <div class="filters" id="filters"></div>
+    <div class="cards-grid" id="cards"></div>
+
+    <div class="hint-box">
+      <div class="hint-label">// Instrukcja użycia</div>
+      <p class="hint-text">Wybierz ćwiczenie → Przeczytaj scenariusz → Skopiuj prompt → Wklej do CompanionAI w Trend Vision One · Porównaj wyniki z sekcją "Oczekiwany wynik" · Eksperymentuj z modyfikacjami promptów</p>
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL VIEW -->
+<div id="detail">
+  <div class="detail-container">
+    <button class="back-btn" onclick="showList()">← POWRÓT DO LISTY</button>
+    <div id="detail-content"></div>
+  </div>
+</div>
+
+<script>
+const exercises = [
+  {
+    id: 1,
+    category: "Weryfikacja Domeny",
+    icon: "🌐",
+    color: "#D32F2F",
+    title: "Analiza reputacji i infrastruktury domeny",
+    difficulty: "Podstawowy",
+    time: "30 min",
+    objective: "Nauczyć się używać AI do szybkiej triażu i oceny złośliwości domeny bez ręcznego przeszukiwania wielu źródeł.",
+    scenario: "Otrzymujesz alert z SIEM: użytkownik odwiedził domenę `secure-banking-update[.]net`. Dział helpdesk zgłasza, że pracownik kliknął link z e-maila. Twoim zadaniem jest szybka ocena, czy domena jest złośliwa.",
+    prompts: [
+      {
+        label: "Prompt 1 – Wywiad wstępny",
+        text: `Jestem analitykiem SOC. Przeanalizuj domenę "secure-banking-update[.]net" pod kątem:
+1. Typowych wskaźników phishingowych w nazwie domeny
+2. Potencjalnych technik typosquattingu lub brand impersonation
+3. Wzorców nazewnictwa charakterystycznych dla kampanii phishingowych
+4. Słów kluczowych wskazujących na podszywanie się pod instytucje finansowe
+Podaj ocenę ryzyka (niskie/średnie/wysokie/krytyczne) z uzasadnieniem.
+Przygotuj listę rekomendacji możliwych działań zaradczych (blokowanie, minimalizacja ryzyka) w platformie TrendAI Vision One`
+      },
+      {
+        label: "Prompt 2 – Analiza WHOIS i infrastruktury",
+        text: `Na podstawie poniższych danych WHOIS oceń podejrzaność domeny secure-banking-update[.]net:
+- Data rejestracji: 3 dni temu
+- Rejestrator: NameCheap
+- Kraj rejestracji: Panama
+- Privacy Protection: włączone
+- NS: ns1.bulletproofhosting[.]ru
+
+Jakie wzorce wskazują na złośliwą infrastrukturę? Powiąż z technikami MITRE ATT&CK (T1583, T1584).
+Przygotuj listę rekomendacji możliwych działań zaradczych (blokowanie, minimalizacja ryzyka) w platformie TrendAI Vision One`
+      },
+      {
+        label: "Prompt 3 – Raport dla kierownictwa",
+        text: `Na podstawie analizy domeny secure-banking-update[.]net przygotuj krótki raport (max 10 zdań) dla kierownika SOC zawierający:
+- Podsumowanie wykonawcze
+- Wskaźniki kompromitacji (IoC)
+- Rekomendowane działania natychmiastowe w TrendAI Vision One
+- Sugerowane reguły blokujące dla firewalla/proxy`
+      }
+    ],
+    tips: [
+      "Podaj pełną domenę z defangingiem [.] – CompanionAI automatycznie odpyta Threat Intelligence i zwróci reputację domeny z Vision One Intelligence",
+      "Proś CompanionAI o sprawdzenie, czy domena pojawia się w aktywnych alertach Workbench lub Observed Attack Techniques – skróci czas triażu do sekund",
+      "Użyj wyniku analizy do stworzenia reguły blokującej w Vision One → Network Security → Suspicious Object List lub jako Exception w Email Security"
+    ],
+    expectedOutput: "Raport reputacji domeny z Vision One Threat Intelligence, lista IoC gotowa do dodania do Suspicious Object List, rekomendacje blokowania w Email Security / Web Security V1, mapowanie ATT&CK T1566.002 widoczne w Observed Attack Techniques"
+  },
+  {
+    id: 2,
+    category: "Analiza Artefaktów i TTP",
+    icon: "🔬",
+    color: "#E65100",
+    title: "Dekodowanie i analiza złośliwego skryptu PowerShell",
+    difficulty: "Średni",
+    time: "45 min",
+    objective: "Wykorzystać AI do szybkiej analizy zaciemnionego kodu bez dedykowanych sandboxów – zrozumieć intencje atakującego i zmapować TTP.",
+    scenario: "EDR zablokował wykonanie następującego polecenia PowerShell na stacji roboczej CFO:\n`powershell -enc JABjAD0ATgBlAHcALQBPAGIAagBlAGMAdAAgAFMAeQBzAHQAZQBtAC4ATgBlAHQALgBXAGUAYgBDAGwAaQBlAG4AdAA7ACQAYwAuAEQAbwB3AG4AbABvAGEAZABGAGkAbABlACgAJwBoAHQAdABwADoALwAvADEAOQAyAC4AMQA2ADgALgAxAC4AMQAvAHAAYQB5AGwAbwBhAGQALgBlAHgAZQAnACwAJwBDADoAXABXAGkAbgBkAG8AdwBzAFwAVABlAG0AcABcAHAAYQB5AGwAbwBhAGQALgBlAHgAZQAnACkAOwAmACAAJwBDADoAXABXAGkAbgBkAG8AdwBzAFwAVABlAG0AcABcAHAAYQB5AGwAbwBhAGQALgBlAHgAZQAnAA==`",
+    prompts: [
+      {
+        label: "Prompt 1 – Dekodowanie Base64",
+        text: `Zdekoduj następujące polecenie PowerShell zakodowane w Base64 i wyjaśnij co robi każda jego część:
+
+[WKLEJ ZAKODOWANY CIĄG]
+
+Dla każdego fragmentu podaj:
+1. Co robi technicznie
+2. Dlaczego jest podejrzane
+3. Odpowiadającą technikę MITRE ATT&CK
+
+Przygotuj listę rekomendacji możliwych działań zaradczych (blokowanie, minimalizacja ryzyka) w platformie TrendAI Vision One`
+      },
+      {
+        label: "Prompt 2 – Analiza TTP i Kill Chain",
+        text: `Na podstawie zdekodowanego skryptu PowerShell, który:
+- Tworzy obiekt WebClient
+- Pobiera plik z 192.168.1.1/payload.exe
+- Zapisuje do C:\\Windows\\Temp\\payload.exe
+- Wykonuje pobrany plik
+
+Wykonaj pełną analizę TTP:
+1. Zmapuj do faz Cyber Kill Chain (Lockheed Martin)
+2. Zmapuj do MITRE ATT&CK (min. 5 technik)
+3. Oceń możliwe cele ataku (ransomware/RAT/stealer/inne)
+4. Zaproponuj hipotezy threat hunting
+5. Przygotuj gotowe query do wklejenia w pole wyszukiwania w XDR Data Explorer platformy Trend AI Vision One`
+      },
+      {
+        label: "Prompt 3 – Reguły detekcji",
+        text: `Na podstawie analizy złośliwego PowerShella wygeneruj:
+
+1. Modele custom detection models w TrendAI Vision One dla Cisco Meraki; jeśli źródło nie jest podpięte w AgenticSIEM, przygotuj instrukcję integracji
+2. Regułę OSQuery do wykorzystania w funkcji Forensics TrendAI Vision One
+3. Yara rule do wykorzystania w funkcji Forensics TrendAI Vision One
+4. Listę artefaktów do zebrania z systemu (forensic artifacts)
+
+Skup się na trwałości detekcji – reguły nie powinny być trivialnie omijalne przez zmianę nazw plików.`
+      }
+    ],
+    tips: [
+      "CompanionAI w V1 dekoduje Base64 i wyjaśnia każdy fragment w kontekście środowiska – podaj mu nazwę hosta z alertu EDR, by uzyskał dodatkowy kontekst z Endpoint Security",
+      "Gotowe query XDR Data Explorer od razu wklej w V1 → Search → New Investigation i zapisz jako Saved Query lub Watchlist dla ciągłego monitorowania",
+      "Reguły YARA i OSQuery wygenerowane przez CompanionAI możesz bezpośrednio wgrać w V1 → Forensics → Custom Intelligence – nie wymagają żadnej konwersji"
+    ],
+    expectedOutput: "Zdekodowany skrypt z mapowaniem ATT&CK (T1059.001, T1105, T1204.002), gotowe query XDR Data Explorer, reguły YARA i OSQuery do wgrania w V1 Forensics, custom detection model dla Cisco Meraki z instrukcją integracji AgenticSIEM"
+  },
+  {
+    id: 3,
+    category: "Analiza Artefaktów i TTP",
+    icon: "📧",
+    color: "#E65100",
+    title: "Analiza nagłówków i treści podejrzanego e-maila",
+    difficulty: "Podstawowy",
+    time: "25 min",
+    objective: "Szybka triage e-maili phishingowych przy użyciu AI – identyfikacja technik social engineering i infrastruktury atakującego.",
+    scenario: "Użytkownik przesłał do SOC podejrzany e-mail. Twierdzi, że dostał wiadomość od \"IT Support\" z prośbą o pilną zmianę hasła. W e-mailu jest link do strony logowania.",
+    prompts: [
+      {
+        label: "Prompt 1 – Analiza nagłówków",
+        text: `Przeanalizuj następujące nagłówki e-maila pod kątem anomalii i technik spoofingu:
+
+From: IT Support <it-support@company-helpdesk[.]com>
+Reply-To: harvest@mailcollector[.]ru
+X-Originating-IP: 185.220.101.45
+Received: from smtp.mailcollector[.]ru (185.220.101.45)
+SPF: FAIL
+DKIM: none
+DMARC: fail (p=none)
+X-Mailer: PHPMailer 6.1.5
+
+Zidentyfikuj:
+1. Techniki spoofingu/evasion
+2. Podejrzane wskaźniki w nagłówkach
+3. Geolokację IP i jej znaczenie dla analizy
+4. Mapowanie do MITRE ATT&CK
+5. Przygotuj listę rekomendacji możliwych działań zaradczych (blokowanie, minimalizacja ryzyka) w platformie TrendAI Vision One
+6. Wiadomości zarejestrowane w TrendAI Vision One dla których pojawiają się podobne artefakty
+7. Zaproponuj kampanię i szkolenie do uruchomienia w Security Awareness w Trend AI Vision One`
+      },
+      {
+        label: "Prompt 2 – Analiza social engineering",
+        text: `Poniższa treść e-maila została wysłana do pracownika działu finansowego. Przeanalizuj zastosowane techniki manipulacji psychologicznej:
+
+"PILNE: Twoje hasło wygaśnie za 2 godziny. Kliknij TERAZ aby uniknąć zablokowania konta i utraty dostępu do wszystkich systemów firmowych. Twój manager Adam Kowalski już potwierdził konieczność natychmiastowego działania. Kliknij tutaj: [LINK]"
+
+Zidentyfikuj:
+1. Techniki social engineering (urgency, authority, fear)
+2. Red flags dla użytkownika końcowego
+3. Treść dla security awareness trainingu
+4. Podobne kampanie (threat actor profiling) na bazie logów email w TrendAI Vision One
+5. Zaproponuj reguły blokujące i możliwe modele detekcyjne`
+      }
+    ],
+    tips: [
+      "Przekaż CompanionAI nagłówki e-maila razem z nazwą organizacji – V1 Email Security skonfrontuje IP nadawcy z aktywną listą reputacji i zwróci wynik detekcji w czasie rzeczywistym",
+      "Proś CompanionAI o sprawdzenie, czy podobne kampanie phishingowe są widoczne w V1 → Threat Intelligence → Campaigns – przyspiesza atrybucję do znanych grup APT",
+      "Treść kampanii Security Awareness wygenerowaną przez CompanionAI możesz od razu uruchomić w V1 → Security Awareness → Phishing Simulation bez dodatkowej edycji"
+    ],
+    expectedOutput: "Analiza nagłówków z oceną SPF/DKIM/DMARC, lista IoC (IP, domena, hash) gotowa do dodania do Suspicious Object List w V1, gotowa kampania phishingowa do uruchomienia w V1 Security Awareness, modele detekcji dla Email Security z rekomendowanymi progami alertów"
+  },
+  {
+    id: 4,
+    category: "Analiza Ryzyka Serwerów",
+    icon: "🖥️",
+    color: "#7B1FA2",
+    title: "Ocena ryzyka i remediacja podatności serwera VMI-DC01",
+    difficulty: "Zaawansowany",
+    time: "55 min",
+    objective: "Nauczyć się przeprowadzać kompleksową analizę ryzyka konkretnego serwera przy użyciu CompanionAI w Trend Vision One – od identyfikacji podatności, przez modelowanie wektorów ataku i szacowanie strat finansowych, aż po gotowy 30-dniowy plan remediacji.",
+    scenario: `Zespół Vulnerability Management zgłasza, że serwer VMI-DC01.visionarymomentum.com pojawił się na liście wysokiego ryzyka w Trend Vision One. Serwer pełni rolę kontrolera domeny (Active Directory) dla całej organizacji, obsługując 800 kont użytkowników i 120 serwerów w środowisku produkcyjnym.
+
+Kontekst środowiska:
+  - OS: Windows Server 2019 Standard (bez najnowszych patchy)
+  - Rola: Primary Domain Controller / DNS / DHCP
+  - Eksponowanie: dostęp RDP otwarty na zakres 0.0.0.0/0, SMBv1 włączony
+  - Ostatni restart: 187 dni temu
+  - Backup: brak weryfikacji od 45 dni
+  - Powiązane systemy: ERP (SAP), system płatności, repozytorium HR
+
+Twoje zadanie: przeprowadzić pełną ocenę ryzyka i przygotować plan działania, korzystając wyłącznie z CompanionAI w Trend Vision One.`,
+    prompts: [
+      {
+        label: "Prompt 1 – Analiza podatności",
+        text: `Jestem analitykiem SOC i przeglądam wyniki skanowania podatności dla serwera VMI-DC01.visionarymomentum.com w Trend Vision One.
+
+Serwer to Primary Domain Controller (Windows Server 2019, bez patchy od 6 miesięcy) z włączonym SMBv1 i otwartym RDP na cały internet.
+
+Używając danych z Trend Vision One Attack Surface Risk Management (ASRM), zidentyfikuj:
+
+1. TOP 5 najbardziej ryzykownych podatności na tym serwerze – dla każdej podaj:
+   - CVE ID i CVSS score
+   - Krótki opis techiczny
+   - Dlaczego jest szczególnie niebezpieczna na kontrolerze domeny
+   - Czy podatność jest aktywnie exploitowana (Trend Vision One Threat Intelligence)
+
+2. Priorytety remediacji wg Risk Score w Trend Vision One
+
+3. Które z podatności są oznaczone jako "Critical" lub "High" w zakładce Vulnerability w Trend Vision One?
+
+4. Jakie IOC lub aktywne zagrożenia są powiązane z tym hostem w Trend Vision One Workbench?`
+      },
+      {
+        label: "Prompt 2 – Wektory ataku i prawdopodobieństwo",
+        text: `Na podstawie profilu ryzyka serwera VMI-DC01.visionarymomentum.com (Primary DC, SMBv1, otwarty RDP, brak patchy) przeanalizuj możliwe wektory ataku.
+
+Dla każdego z poniższych wektorów podaj w Trend Vision One:
+1. EternalBlue / MS17-010 (SMBv1 exploit → lateral movement)
+2. RDP Brute Force / BlueKeep (CVE-2019-0708)
+3. Kerberoasting / AS-REP Roasting (ataki na AD)
+4. Pass-the-Hash / Pass-the-Ticket (post-exploitation)
+5. Ransomware deployment via DC (GPO abuse)
+
+Dla każdego wektora oceń:
+  a) Prawdopodobieństwo wystąpienia (%) – uzasadnij na podstawie danych z Trend Vision One ASRM
+  b) Wymagany poziom uprawnień atakującego (zewnętrzny / domain user / admin)
+  c) Techniki MITRE ATT&CK (min. 2 na wektor)
+  d) Czy Trend Vision One XDR aktualnie monitoruje ten wektor? Jakie reguły detekcji są aktywne?
+  e) Czy są widoczne powiązane zdarzenia w Observed Attack Techniques lub Workbench?
+
+Podsumuj w tabeli: Wektor | Prawdopodobieństwo | Poziom uprawnień | MITRE | Status detekcji w V1`
+      },
+      {
+        label: "Prompt 3 – Szacowanie strat finansowych",
+        text: `Przeprowadź analizę finansową ryzyka dla serwera VMI-DC01.visionarymomentum.com działającego jako Primary Domain Controller dla 800 użytkowników i 120 serwerów.
+
+Scenariusze do wyceny:
+
+SCENARIUSZ A – Ransomware via DC (GPO deployment):
+  - Zaszyfrowanie wszystkich 120 serwerów i stacji roboczych
+  - Szacuj: przestój operacyjny (5 dni), koszt odtworzenia, okup, kary regulacyjne (GDPR/NIS2)
+
+SCENARIUSZ B – Kradzież danych AD (credential dump):
+  - Exfiltracja haseł/haszów wszystkich 800 kont
+  - Szacuj: koszt notyfikacji, utrata kontraktów, reputacja, koszty prawne
+
+SCENARIUSZ C – Kompromitacja systemu płatności przez lateral movement:
+  - Dostęp do systemu SAP i przetwarzania płatności przez skompromitowane konto DC
+  - Szacuj: straty bezpośrednie, kary PCI DSS, zatrzymanie płatności
+
+Dla każdego scenariusza podaj:
+1. Szacowane straty finansowe (zakres min-max w EUR)
+2. Czas odtworzenia (RTO/RPO)
+3. Pradopodobieństwo wystąpienia i Potential Attack Path wraz z Risk Score wh TrendAI Vision One
+4. Priorytety inwestycji w remediację (cost of fix vs. cost of breach)`
+      },
+      {
+        label: "Prompt 4 – Plan remediacji 30 dni",
+        text: `Przygotuj szczegółowy 30-dniowy plan remediacji dla serwera VMI-DC01.visionarymomentum.com. Wszystkie działania muszą być realizowane lub monitorowane przez CompanionAI w Trend Vision One.
+
+TYDZIEŃ 1 – Działania natychmiastowe (ryzyko krytyczne):
+  - Konkretne kroki do wykonania w Trend Vision One (Virtual Patching, blokowanie RDP, izolacja)
+  - Komendy/konfiguracja do zastosowania
+  - Jak zweryfikować skuteczność w Trend Vision One?
+
+TYDZIEŃ 2 – Hardening i detekcja:
+  - Konfiguracja reguł detekcji w Trend Vision One dla wektorów AD
+  - Włączenie monitorowania Observed Attack Techniques dla DC
+  - Ustawienie alertów Workbench dla tego hosta
+
+TYDZIEŃ 3 – Patching i weryfikacja:
+  - Plan patchingu z uwzględnieniem okien serwisowych
+  - Weryfikacja remediacji przez Trend Vision One Vulnerability Assessment
+  - Testy wykrywalności (simulated attack w Trend Vision One)
+
+TYDZIEŃ 4 – Raportowanie i closure:
+  - Dashboard Risk Score przed/po w Trend Vision One
+  - Raport dla CISO: executive summary remediacji
+  - KPI do ciągłego monitorowania tego serwera
+
+Format: tabela zadań z kolumnami [Dzień | Zadanie | Narzędzie w V1 | Odpowiedzialny | Weryfikacja | Status]`
+      }
+    ],
+    tips: [
+      "W CompanionAI zawsze podawaj pełną nazwę hosta – Trend Vision One rozpoznaje zasoby po FQDN i generuje kontekst z ASRM",
+      "Proś o powiązanie podatności z aktywnymi kampaniami – CompanionAI przeszukuje Threat Intelligence w czasie rzeczywistym",
+      "Szacunki finansowe są bardziej precyzyjne gdy podasz branżę, liczbę pracowników i typ danych (PII, płatności)",
+      "Plan 30-dniowy możesz eksportować z CompanionAI jako zadania do ticket systemu (Jira/ServiceNow via V1 integrations)"
+    ],
+    expectedOutput: "TOP 5 CVE z uzasadnieniem, tabela wektorów z prawdopodobieństwem i ATT&CK, wycena 3 scenariuszy ryzyka (EUR), 30-dniowy plan remediacji z zadaniami w Trend Vision One"
+  },
+  {
+    id: 5,
+    category: "Analiza Konfiguracji",
+    icon: "⚙️",
+    color: "#2E7D32",
+    title: "Audyt konfiguracji firewalla i polityk sieciowych",
+    difficulty: "Średni",
+    time: "40 min",
+    objective: "Wykrywanie błędów konfiguracyjnych i security misconfigurations przy pomocy AI – znaczące przyspieszenie audytów zgodności.",
+    scenario: "Otrzymałeś eksport konfiguracji firewalla Cisco ASA. Masz 2 godziny na ocenę bezpieczeństwa przed spotkaniem z zarządem. AI ma pomóc priorytetyzować najważniejsze problemy.",
+    prompts: [
+      {
+        label: "Prompt 1 – Analiza reguł firewalla",
+        text: `Przeanalizuj następujące reguły firewalla Cisco ASA pod kątem błędów bezpieczeństwa:
+
+access-list OUTSIDE_IN permit tcp any any eq 3389
+access-list OUTSIDE_IN permit tcp any any eq 22
+access-list OUTSIDE_IN permit icmp any any
+access-list OUTSIDE_IN permit tcp 10.0.0.0 255.0.0.0 any
+access-list DMZ_OUT permit ip any any
+no service password-encryption
+aaa authentication ssh console LOCAL
+username admin password cisco123 privilege 15
+
+Dla każdego problemu podaj:
+1. Opis podatności
+2. Severity (Critical/High/Medium/Low)
+3. CVE lub CIS Benchmark reference
+4. Konkretną poprawkę konfiguracyjną
+5. Przygotuj query do XDR Data Explorer, które zostanie użyte jako Watchlist i weryfikacja, czy w ruchu sieciowym nie jest obserwowana błędna reguła`
+      },
+      {
+        label: "Prompt 2 – Baseline hardening",
+        text: `Na podstawie CIS Benchmarks dla Cisco ASA wygeneruj checklist hardeningu zawierający:
+
+1. Top 10 krytycznych ustawień do weryfikacji
+2. Komendy weryfikacyjne dla każdego punktu
+3. Oczekiwane wartości (secure baseline)
+4. Komendy konfiguracyjne do naprawy
+
+Skup się na: zarządzaniu dostępem, szyfrowaniu, logowaniu, control plane protection.
+Format: tabela z kolumnami [Check | Command | Expected | Fix Command | CIS Reference]`
+      },
+      {
+        label: "Prompt 3 – Analiza zgodności PCI DSS",
+        text: `Sprawdź czy następująca konfiguracja spełnia wymagania PCI DSS 4.0 (wymagania 1.x - Network Security Controls):
+
+[WKLEJ KONFIGURACJĘ]
+
+Dla każdego wymagania PCI DSS podaj:
+1. Status: PASS / FAIL / PARTIAL / NOT APPLICABLE
+2. Gap description (jeśli FAIL/PARTIAL)
+3. Evidence wymagana do audytu
+4. Remediation action z priorytetem
+
+Wygeneruj też executive summary dla QSA auditora.`
+      }
+    ],
+    tips: [
+      "Wklej konfigurację ASA do CompanionAI razem z zapytaniem o status integracji z V1 Network Security – CompanionAI wskaże, które logi sieciowe są już widoczne w XDR Data Explorer",
+      "Queries XDR wygenerowane przez CompanionAI zapisz jako Watchlist w V1 → Search – każde nowe zdarzenie pasujące do błędnej reguły trafi automatycznie do Workbench",
+      "Wyniki audytu PCI DSS z CompanionAI możesz eksportować jako Evidence Pack do V1 → Reports i dołączyć bezpośrednio do dokumentacji dla QSA auditora"
+    ],
+    expectedOutput: "Lista podatności Cisco ASA z severity i CIS Reference, gotowe queries XDR Data Explorer jako Watchlist w V1, checklist hardeningu z komendami naprawczymi, raport compliance PCI DSS 4.0 gotowy do eksportu z V1 Reports dla QSA"
+  }
+];
+
+const difficultyColor = { "Podstawowy": "#2E7D32", "Średni": "#E65100", "Zaawansowany": "#C62828" };
+
+let currentFilter = "Wszystkie";
+let activePromptIdx = 0;
+
+function getCategories() {
+  return ["Wszystkie", ...new Set(exercises.map(e => e.category))];
+}
+
+function renderFilters() {
+  const el = document.getElementById("filters");
+  el.innerHTML = getCategories().map(cat =>
+    `<button class="filter-btn${currentFilter === cat ? " active" : ""}" onclick="setFilter('${cat}')">${cat}</button>`
+  ).join("");
+}
+
+function setFilter(cat) {
+  currentFilter = cat;
+  renderFilters();
+  renderCards();
+}
+
+function renderCards() {
+  const filtered = currentFilter === "Wszystkie" ? exercises : exercises.filter(e => e.category === currentFilter);
+  document.getElementById("cards").innerHTML = filtered.map(ex => `
+    <div class="exercise-card" onclick="showDetail(${ex.id})">
+      <div class="card-icon" style="background:${ex.color}22;border:1px solid ${ex.color}44">${ex.icon}</div>
+      <div>
+        <div class="card-category" style="color:${ex.color}">${ex.category}</div>
+        <div class="card-title">${ex.title}</div>
+        <div class="card-desc">${ex.objective.slice(0, 120)}...</div>
+        <div class="card-tags">
+          <span class="tag tag-diff" style="border-color:${difficultyColor[ex.difficulty]}55;color:${difficultyColor[ex.difficulty]}">${ex.difficulty.toUpperCase()}</span>
+          <span class="tag">⏱ ${ex.time}</span>
+          <span class="tag">${ex.prompts.length} PROMPTY</span>
+        </div>
+      </div>
+      <div class="card-arrow">→</div>
+    </div>
+  `).join("");
+}
+
+function showDetail(id) {
+  const ex = exercises.find(e => e.id === id);
+  activePromptIdx = 0;
+  document.getElementById("list").style.display = "none";
+  document.getElementById("detail").style.display = "block";
+  window.scrollTo(0, 0);
+  renderDetail(ex);
+}
+
+function showList() {
+  document.getElementById("detail").style.display = "none";
+  document.getElementById("list").style.display = "block";
+  window.scrollTo(0, 0);
+}
+
+function renderDetail(ex) {
+  document.getElementById("detail-content").innerHTML = `
+    <div class="detail-header" style="border-left-color:${ex.color}">
+      <div class="detail-header-top">
+        <span class="detail-icon">${ex.icon}</span>
+        <div>
+          <div class="detail-category" style="color:${ex.color}">${ex.category}</div>
+          <div class="detail-title">${ex.title}</div>
+        </div>
+      </div>
+      <div class="detail-badges">
+        <span class="badge" style="border-color:${difficultyColor[ex.difficulty]};color:${difficultyColor[ex.difficulty]}">${ex.difficulty.toUpperCase()}</span>
+        <span class="badge badge-time">⏱ ${ex.time}</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">// Cel ćwiczenia</div>
+      <p class="objective-text">${ex.objective}</p>
+    </div>
+
+    <div class="section">
+      <div class="section-label">// Scenariusz</div>
+      <div class="scenario-box">${escHtml(ex.scenario)}</div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">// Prompty do CompanionAI</div>
+      <div class="prompt-tabs" id="ptabs">
+        ${ex.prompts.map((p, i) => `
+          <button class="prompt-tab" id="ptab-${i}"
+            style="background:${i===0?ex.color:'transparent'};border-color:${i===0?ex.color:'#333'};color:${i===0?'#fff':'#888'}"
+            onclick="switchPrompt(${ex.id},${i})"
+          >P${i+1}</button>
+        `).join("")}
+      </div>
+      <div class="prompt-box" id="prompt-box" style="border-color:${ex.color}33">
+        <div class="prompt-header">
+          <span class="prompt-label" id="prompt-label" style="color:${ex.color}">${ex.prompts[0].label.toUpperCase()}</span>
+          <button class="copy-btn" id="copy-btn" onclick="copyPrompt(${ex.id})">KOPIUJ</button>
+        </div>
+        <pre class="prompt-text" id="prompt-text">${escHtml(ex.prompts[0].text)}</pre>
+      </div>
+    </div>
+
+    <div class="bottom-grid">
+      <div class="section">
+        <div class="section-label">// Wskazówki</div>
+        <ul class="tips-list">
+          ${ex.tips.map(t => `<li><span class="tip-arrow" style="color:${ex.color}">▸</span>${escHtml(t)}</li>`).join("")}
+        </ul>
+      </div>
+      <div class="section">
+        <div class="section-label">// Oczekiwany wynik</div>
+        <div class="expected-box">${escHtml(ex.expectedOutput)}</div>
+      </div>
+    </div>
+  `;
+  document.getElementById("detail-content").dataset.exId = ex.id;
+}
+
+function switchPrompt(exId, idx) {
+  const ex = exercises.find(e => e.id === exId);
+  activePromptIdx = idx;
+  ex.prompts.forEach((p, i) => {
+    const tab = document.getElementById(`ptab-${i}`);
+    tab.style.background = i === idx ? ex.color : "transparent";
+    tab.style.borderColor = i === idx ? ex.color : "#333";
+    tab.style.color = i === idx ? "#fff" : "#888";
+  });
+  document.getElementById("prompt-label").textContent = ex.prompts[idx].label.toUpperCase();
+  document.getElementById("prompt-text").textContent = ex.prompts[idx].text;
+  const btn = document.getElementById("copy-btn");
+  btn.textContent = "KOPIUJ";
+  btn.classList.remove("copied");
+}
+
+function copyPrompt(exId) {
+  const ex = exercises.find(e => e.id === exId);
+  const text = ex.prompts[activePromptIdx].text;
+  navigator.clipboard.writeText(text).catch(() => {
+    const ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
+  });
+  const btn = document.getElementById("copy-btn");
+  btn.textContent = "✓ SKOPIOWANO";
+  btn.classList.add("copied");
+  setTimeout(() => { btn.textContent = "KOPIUJ"; btn.classList.remove("copied"); }, 2000);
+}
+
+function escHtml(str) {
+  return str.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+renderFilters();
+renderCards();
+</script>
+</body>
+</html>

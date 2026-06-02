@@ -1,0 +1,11 @@
+{
+  "name": "AI-Powered SOC Operations – Trend Micro SOC Training",
+  "short_name": "SOC Training",
+  "description": "Zestaw ćwiczeń dla analityków SOC z AI-powered prompts dla Trend Vision One CompanionAI. Poziomy L1–L3, 5 modułów.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0a0a0f",
+  "theme_color": "#D32F2F",
+  "lang": "pl",
+  "icons": []
+}
