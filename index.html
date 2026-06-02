@@ -424,7 +424,11 @@ Format: tabela zadań z kolumnami [Dzień | Zadanie | Narzędzie w V1 | Odpowied
     prompts: [
       {
         label: "Prompt 1 – Analiza reguł firewalla",
-        text: `Przeanalizuj następujące reguły firewalla Cisco ASA pod kątem błędów bezpieczeństwa:
+        text: `Sprawdź w TrendAI Vision One czy są dostępne logi i dane telemetryczne dla urządzenia Cisco ASA w środowisku (XDR Data Explorer, Network Security, Connected Devices).
+
+Jeśli dane są dostępne – przeanalizuj je w kontekście poniższej konfiguracji. Jeśli nie – przeanalizuj samą konfigurację i wskaż jaką integrację należy skonfigurować, aby logi ASA były widoczne w Vision One.
+
+Konfiguracja do analizy:
 
 access-list OUTSIDE_IN permit tcp any any eq 3389
 access-list OUTSIDE_IN permit tcp any any eq 22
@@ -438,35 +442,23 @@ username admin password cisco123 privilege 15
 Dla każdego problemu podaj:
 1. Opis podatności
 2. Severity (Critical/High/Medium/Low)
-3. CVE lub CIS Benchmark reference
+3. CVE
 4. Konkretną poprawkę konfiguracyjną
 5. Przygotuj query do XDR Data Explorer, które zostanie użyte jako Watchlist i weryfikacja, czy w ruchu sieciowym nie jest obserwowana błędna reguła`
       },
       {
-        label: "Prompt 2 – Baseline hardening",
-        text: `Na podstawie CIS Benchmarks dla Cisco ASA wygeneruj checklist hardeningu zawierający:
+        label: "Prompt 2 – Raport dla kierownictwa",
+        text: `Sprawdź w TrendAI Vision One czy są dostępne logi i dane telemetryczne dla urządzenia Cisco ASA (XDR Data Explorer, Network Security, Connected Devices).
 
-1. Top 10 krytycznych ustawień do weryfikacji
-2. Komendy weryfikacyjne dla każdego punktu
-3. Oczekiwane wartości (secure baseline)
-4. Komendy konfiguracyjne do naprawy
+Jeśli dane są dostępne – uwzględnij je w raporcie (aktywne alerty, obserwowane ataki, anomalie ruchu). Jeśli nie – oprzyj raport na analizie konfiguracji z P1 i wskaż brak widoczności jako osobne ryzyko.
 
-Skup się na: zarządzaniu dostępem, szyfrowaniu, logowaniu, control plane protection.
-Format: tabela z kolumnami [Check | Command | Expected | Fix Command | CIS Reference]`
-      },
-      {
-        label: "Prompt 3 – Analiza zgodności PCI DSS",
-        text: `Sprawdź czy następująca konfiguracja spełnia wymagania PCI DSS 4.0 (wymagania 1.x - Network Security Controls):
-
-[WKLEJ KONFIGURACJĘ]
-
-Dla każdego wymagania PCI DSS podaj:
-1. Status: PASS / FAIL / PARTIAL / NOT APPLICABLE
-2. Gap description (jeśli FAIL/PARTIAL)
-3. Evidence wymagana do audytu
-4. Remediation action z priorytetem
-
-Wygeneruj też executive summary dla QSA auditora.`
+Na tej podstawie przygotuj raport dla kierownictwa zawierający:
+1. Podsumowanie wykonawcze (max 5 zdań) – ogólna ocena stanu bezpieczeństwa firewalla
+2. Tabela krytycznych podatności: Podatność | Severity | Ryzyko biznesowe | Status w Vision One
+3. Szacowane ryzyko finansowe w przypadku wykorzystania luk (ransomware, data breach, DDoS)
+4. Top 3 rekomendacje natychmiastowe z priorytetami
+5. Plan działań krótko- i długoterminowych (30/90 dni)
+6. KPI do monitorowania w TrendAI Vision One po wdrożeniu poprawek`
       }
     ],
     tips: [
