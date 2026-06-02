@@ -296,11 +296,11 @@ Zidentyfikuj:
     category: "Analiza Ryzyka Serwerów",
     icon: "🖥️",
     color: "#7B1FA2",
-    title: "Ocena ryzyka i remediacja podatności serwera VMI-DC01",
+    title: "Ocena ryzyka i remediacja podatności serwera ***-****",
     difficulty: "Zaawansowany",
     time: "55 min",
     objective: "Nauczyć się przeprowadzać kompleksową analizę ryzyka konkretnego serwera przy użyciu CompanionAI w Trend Vision One – od identyfikacji podatności, przez modelowanie wektorów ataku i szacowanie strat finansowych, aż po gotowy 30-dniowy plan remediacji.",
-    scenario: `Zespół Vulnerability Management zgłasza, że serwer VMI-DC01.visionarymomentum.com pojawił się na liście wysokiego ryzyka w Trend Vision One. Serwer pełni rolę kontrolera domeny (Active Directory) dla całej organizacji, obsługując 800 kont użytkowników i 120 serwerów w środowisku produkcyjnym.
+    scenario: `Zespół Vulnerability Management zgłasza, że serwer ***.***.***.*** pojawił się na liście wysokiego ryzyka w Trend Vision One. Serwer pełni rolę kontrolera domeny (Active Directory) dla całej organizacji, obsługując 800 kont użytkowników i 120 serwerów w środowisku produkcyjnym.
 
 Kontekst środowiska:
   - OS: Windows Server 2019 Standard (bez najnowszych patchy)
@@ -314,7 +314,7 @@ Twoje zadanie: przeprowadzić pełną ocenę ryzyka i przygotować plan działan
     prompts: [
       {
         label: "Prompt 1 – Analiza podatności",
-        text: `Jestem analitykiem SOC i przeglądam wyniki skanowania podatności dla serwera VMI-DC01.visionarymomentum.com w Trend Vision One.
+        text: `Jestem analitykiem SOC i przeglądam wyniki skanowania podatności dla serwera ***.***.***.*** w Trend Vision One.
 
 Serwer to Primary Domain Controller (Windows Server 2019, bez patchy od 6 miesięcy) z włączonym SMBv1 i otwartym RDP na cały internet.
 
@@ -334,7 +334,7 @@ Używając danych z Trend Vision One Attack Surface Risk Management (ASRM), zide
       },
       {
         label: "Prompt 2 – Wektory ataku i prawdopodobieństwo",
-        text: `Na podstawie profilu ryzyka serwera VMI-DC01.visionarymomentum.com (Primary DC, SMBv1, otwarty RDP, brak patchy) przeanalizuj możliwe wektory ataku.
+        text: `Na podstawie profilu ryzyka serwera ***.***.***.*** (Primary DC, SMBv1, otwarty RDP, brak patchy) przeanalizuj możliwe wektory ataku.
 
 Dla każdego z poniższych wektorów podaj w Trend Vision One:
 1. EternalBlue / MS17-010 (SMBv1 exploit → lateral movement)
@@ -354,7 +354,7 @@ Podsumuj w tabeli: Wektor | Prawdopodobieństwo | Poziom uprawnień | MITRE | St
       },
       {
         label: "Prompt 3 – Szacowanie strat finansowych",
-        text: `Przeprowadź analizę finansową ryzyka dla serwera VMI-DC01.visionarymomentum.com działającego jako Primary Domain Controller dla 800 użytkowników i 120 serwerów.
+        text: `Przeprowadź analizę finansową ryzyka dla serwera ***.***.***.*** działającego jako Primary Domain Controller dla 800 użytkowników i 120 serwerów.
 
 Scenariusze do wyceny:
 
@@ -378,7 +378,7 @@ Dla każdego scenariusza podaj:
       },
       {
         label: "Prompt 4 – Plan remediacji 30 dni",
-        text: `Przygotuj szczegółowy 30-dniowy plan remediacji dla serwera VMI-DC01.visionarymomentum.com. Wszystkie działania muszą być realizowane lub monitorowane przez CompanionAI w Trend Vision One.
+        text: `Przygotuj szczegółowy 30-dniowy plan remediacji dla serwera ***.***.***.***. Wszystkie działania muszą być realizowane lub monitorowane przez CompanionAI w Trend Vision One.
 
 TYDZIEŃ 1 – Działania natychmiastowe (ryzyko krytyczne):
   - Konkretne kroki do wykonania w Trend Vision One (Virtual Patching, blokowanie RDP, izolacja)
